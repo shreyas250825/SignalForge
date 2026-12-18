@@ -3,6 +3,7 @@ Handles game sessions, scoring, and grounded Ollama Q&A for the interactive expe
 """
 from __future__ import annotations
 import asyncio
+import csv
 import json
 import sqlite3
 from pathlib import Path
@@ -17,6 +18,35 @@ DATA = ROOT / 'backend' / 'data'
 _ROSTER = json.loads((DATA / 'roster.json').read_text(encoding='utf-8'))
 _EVENTS = json.loads((DATA / 'event_challenges.json').read_text(encoding='utf-8'))
 _EVENT_INDEX = {e['id']: e for e in _EVENTS['events']}
+
+# ── Load prior financial data from ML-ready CSV ───────────────────────────────
+def _load_prior_financials():
+    """Read Lag_Sales_YoY, Lag_EBITDA_YoY, Lag_PAT_YoY from the ML CSV."""
+    csv_path = ROOT / 'backend' / 'data' / 'kaashvi_event_ml_ready.csv'
+    result = {}
+    if not csv_path.exists():
+        return result
+    try:
+        with csv_path.open('r', encoding='utf-8-sig') as f:
+            for row in csv.DictReader(f):
+                rid = row.get('Record_ID', '').strip()
+                if not rid:
+                    continue
+                def _safe(k):
+                    try: return round(float(row[k]), 2)
+                    except: return None
+                result[rid] = {
+                    'lag_sales_yoy':  _safe('Lag_Sales_YoY'),
+                    'lag_ebitda_yoy': _safe('Lag_EBITDA_YoY'),
+                    'lag_pat_yoy':    _safe('Lag_PAT_YoY'),
+                    'swing_pre':      _safe('Swing_Pre'),
+                    'gap_te':         _safe('Gap_Te'),
+                }
+    except Exception:
+        pass
+    return result
+
+_PRIOR_FINS = _load_prior_financials()
 
 # ── DB bootstrap ────────────────────────────────────────────────────────────
 
@@ -119,16 +149,30 @@ class AskRequest(BaseModel):
 
 @router.get('/events')
 def events():
-    """Return safe challenge metadata for all events (no targets)."""
+    """Return safe challenge metadata for all events (no targets), enriched with prior financials."""
     _init_game_db()
     out = []
     for ev in _EVENTS['events']:
-        out.append({k: ev.get(k) for k in (
+        d = {k: ev.get(k) for k in (
             'id', 'company', 'symbol', 'cap', 'sector', 'quarter',
             'reaction_date', 'pre_return_pct', 'relative_volume',
             'silent_days', 'reported_prior_growth', 'predictions',
             'classification_predictions', 'status'
-        )})
+        )}
+        # Inject prior quarter financials from ML CSV
+        fins = _PRIOR_FINS.get(ev['id'], {})
+        d['lag_sales_yoy']  = fins.get('lag_sales_yoy')
+        d['lag_ebitda_yoy'] = fins.get('lag_ebitda_yoy')
+        d['lag_pat_yoy']    = fins.get('lag_pat_yoy')
+        d['swing_pre']      = fins.get('swing_pre')
+        d['gap_te']         = fins.get('gap_te')
+        # Pre-compute Ridge prediction direction for frontend
+        preds = ev.get('predictions', {})
+        ridge = preds.get('Ridge', preds.get(list(preds.keys())[0], 0)) if preds else 0
+        d['ridge_pct'] = round(float(ridge), 4)
+        d['rf_pct']    = round(float(preds.get('Random Forest', 0)), 4) if preds else 0
+        d['class_rf']  = ev.get('classification_predictions', {}).get('Random Forest Classifier')
+        out.append(d)
     return {'events': out, 'meta': _EVENTS['meta']}
 
 @router.get('/events/{event_id}')
@@ -151,8 +195,10 @@ def submit_round(payload: RoundRequest):
         raise HTTPException(404, 'Unknown event id')
 
     actual = float(ev['actual_return_pct'])
-    ai_pct = float(ev['predictions'].get('Mean baseline', ev['predictions'].get(
-        list(ev['predictions'].keys())[0], 0)))
+    # Use Ridge for comparison — it has real directional predictions (not always ~0.12%)
+    preds = ev.get('predictions', {})
+    ai_pct = float(preds.get('Ridge', preds.get('Random Forest', preds.get(
+        list(preds.keys())[0], 0)))) if preds else 0.0
     ai_dir = _direction(ai_pct)
 
     h_err = abs(payload.human_pct - actual)

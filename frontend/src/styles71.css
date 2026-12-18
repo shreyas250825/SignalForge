@@ -129,10 +129,20 @@ a { color: var(--sf-cyan); }
 /* ── SUBTITLE BAR ─────────────────────────────────────────────────── */
 .sf-subtitle-bar {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
-  background: rgba(7, 16, 26, 0.92); border-top: 1px solid var(--sf-border);
-  padding: 10px 24px; text-align: center; font-size: 13px; line-height: 1.6;
-  color: var(--sf-text); backdrop-filter: blur(8px);
-  transition: opacity 0.3s; pointer-events: none;
+  background: rgba(7, 16, 26, 0.94); border-top: 1px solid var(--sf-border);
+  padding: 12px 60px;
+  text-align: center;
+  font-size: 14px; line-height: 1.65;
+  color: var(--sf-text);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.4s;
+  pointer-events: none;
+  /* prevent long sentences from overflowing */
+  word-break: break-word;
+  white-space: normal;
+  max-height: 80px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
 }
 .sf-subtitle-bar.hidden { opacity: 0; }
 
@@ -903,4 +913,10 @@ a { color: var(--sf-cyan); }
   .intro-heading { font-size: 20px; }
   .intro-stats { gap: 16px; }
   .intro-v2-layout { gap: 20px; }
+}
+
+/* ── Suspense countdown ─────────────────────────────────────────── */
+@keyframes sfCountPulse {
+  from { transform: scale(1);   opacity: 1; }
+  to   { transform: scale(1.12); opacity: 0.75; }
 }
