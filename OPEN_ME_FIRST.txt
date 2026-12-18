@@ -1,0 +1,20 @@
+SIGNALFORGE PRO 6.0 — TRADING TERMINAL / OPEN HOUSE
+===================================================
+
+1. Extract the entire ZIP to a real folder.
+2. Install Python 3.11 or later if necessary.
+3. Double-click INSTALL_WINDOWS.bat (once, while online).
+4. Close any earlier SignalForge server using port 4280.
+5. Double-click START_WINDOWS.bat.
+6. Open http://127.0.0.1:4280 on Chrome.
+
+NO npm, Node.js, API keys, TradingView login or Ollama required.
+ALL price charts are backed by saved historical data — NOT live quotes.
+
+SHOW FIRST: Trading Desk -> YoY Intelligence -> Earnings Replay -> Model Arena.
+RUN DIAGNOSTICS: VERIFY_WINDOWS.bat.
+OPTIONAL: Ollama can answer local finance questions when already installed.
+
+Project folders: frontend, backend, database, ml, research, docs, scripts.
+
+Read README.md for the technical evidence and exact model scores.

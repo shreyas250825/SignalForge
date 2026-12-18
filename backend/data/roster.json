@@ -1,0 +1,482 @@
+[
+  {
+    "symbol": "INDIGO",
+    "name": "InterGlobe Aviation (IndiGo)",
+    "cap": "Large Cap",
+    "sector": "Airline",
+    "emoji": "✈️",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "IRFC",
+    "name": "Indian Railway Finance Corporation",
+    "cap": "Large Cap",
+    "sector": "Rail finance",
+    "emoji": "🚆",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "AMBUJACEM",
+    "name": "Ambuja Cements",
+    "cap": "Large Cap",
+    "sector": "Cement",
+    "emoji": "🏗️",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "GODREJCP",
+    "name": "Godrej Consumer Products",
+    "cap": "Large Cap",
+    "sector": "Consumer goods",
+    "emoji": "🧴",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "BRITANNIA",
+    "name": "Britannia Industries",
+    "cap": "Large Cap",
+    "sector": "Food",
+    "emoji": "🍪",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "TATAPOWER",
+    "name": "Tata Power Company",
+    "cap": "Large Cap",
+    "sector": "Electricity",
+    "emoji": "⚡",
+    "dataset": "Set 11",
+    "model_track": "Company explorer only",
+    "model_available": false
+  },
+  {
+    "symbol": "IRCTC",
+    "name": "IRCTC",
+    "cap": "Mid Cap",
+    "sector": "Travel",
+    "emoji": "🚆",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "IREDA",
+    "name": "IREDA",
+    "cap": "Mid Cap",
+    "sector": "Renewable financing",
+    "emoji": "☀️",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "ITCHOTELS",
+    "name": "ITC Hotels",
+    "cap": "Mid Cap",
+    "sector": "Hospitality",
+    "emoji": "🏨",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "JKCEMENT",
+    "name": "JK Cement",
+    "cap": "Mid Cap",
+    "sector": "Cement",
+    "emoji": "🧱",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "JSL",
+    "name": "Jindal Stainless",
+    "cap": "Mid Cap",
+    "sector": "Steel",
+    "emoji": "🏭",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "JSWENERGY",
+    "name": "JSW Energy",
+    "cap": "Mid Cap",
+    "sector": "Electricity",
+    "emoji": "🔋",
+    "dataset": "Set 11",
+    "model_track": "Company explorer only",
+    "model_available": false
+  },
+  {
+    "symbol": "CHENNPETRO",
+    "name": "Chennai Petroleum Corporation",
+    "cap": "Small Cap",
+    "sector": "Oil refining",
+    "emoji": "⛽",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "EMAMILTD",
+    "name": "Emami",
+    "cap": "Small Cap",
+    "sector": "Personal care",
+    "emoji": "🧴",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "FINCABLES",
+    "name": "Finolex Cables",
+    "cap": "Small Cap",
+    "sector": "Cables",
+    "emoji": "🔌",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "CAMS",
+    "name": "Computer Age Management Services (CAMS)",
+    "cap": "Small Cap",
+    "sector": "Financial services",
+    "emoji": "💻",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "TATACHEM",
+    "name": "Tata Chemicals",
+    "cap": "Small Cap",
+    "sector": "Chemicals",
+    "emoji": "🧪",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "SUMICHEM",
+    "name": "Sumitomo Chemical India",
+    "cap": "Small Cap",
+    "sector": "Chemicals",
+    "emoji": "🧪",
+    "dataset": "Set 11",
+    "model_track": "Company explorer only",
+    "model_available": false
+  },
+  {
+    "symbol": "GABRIEL",
+    "name": "Gabriel India",
+    "cap": "Micro Cap",
+    "sector": "Auto parts",
+    "emoji": "🚗",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "GALAXYSURF",
+    "name": "Galaxy Surfactants",
+    "cap": "Micro Cap",
+    "sector": "Chemicals",
+    "emoji": "🧼",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "GRSE",
+    "name": "Garden Reach Shipbuilders & Engineers",
+    "cap": "Micro Cap",
+    "sector": "Shipbuilding",
+    "emoji": "🚢",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "GATEWAY",
+    "name": "Gateway Distriparks",
+    "cap": "Micro Cap",
+    "sector": "Logistics",
+    "emoji": "📦",
+    "dataset": "Set 11",
+    "model_track": "Earnings reaction",
+    "model_available": true
+  },
+  {
+    "symbol": "GEPIL",
+    "name": "GE Power India",
+    "cap": "Micro Cap",
+    "sector": "Power equipment",
+    "emoji": "⚙️",
+    "dataset": "Set 11",
+    "model_track": "Company explorer only",
+    "model_available": false
+  },
+  {
+    "symbol": "GILLETTE",
+    "name": "Gillette India",
+    "cap": "Micro Cap",
+    "sector": "Personal care",
+    "emoji": "🪒",
+    "dataset": "Set 11",
+    "model_track": "Company explorer only",
+    "model_available": false
+  },
+  {
+    "symbol": "BAJFINANCE",
+    "name": "Bajaj Finance",
+    "cap": "Large Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💳",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "LT",
+    "name": "Larsen & Toubro",
+    "cap": "Large Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🏗️",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "HINDUNILVR",
+    "name": "Hindustan Unilever",
+    "cap": "Large Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🧼",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "name": "Kotak Mahindra Bank",
+    "cap": "Large Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🏦",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "INFY",
+    "name": "Infosys",
+    "cap": "Large Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💻",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "name": "Sun Pharmaceutical Industries",
+    "cap": "Large Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "MANKIND",
+    "name": "Mankind Pharma",
+    "cap": "Mid Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "ABCAPITAL",
+    "name": "Aditya Birla Capital",
+    "cap": "Mid Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💳",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "GVT&D",
+    "name": "GE Vernova T&D India",
+    "cap": "Mid Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "⚡",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "PAYTM",
+    "name": "One 97 Communications (Paytm)",
+    "cap": "Mid Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "📱",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "HEROMOTOCO",
+    "name": "Hero MotoCorp",
+    "cap": "Mid Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🏍️",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "AUROPHARMA",
+    "name": "Aurobindo Pharma",
+    "cap": "Mid Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "GLAND",
+    "name": "Gland Pharma",
+    "cap": "Small Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "CPPLUS",
+    "name": "Aditya Infotech",
+    "cap": "Small Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🏢",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "AEGISLOG",
+    "name": "Aegis Logistics",
+    "cap": "Small Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🚚",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "POONAWALLA",
+    "name": "Poonawalla Fincorp",
+    "cap": "Small Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💳",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "SAILIFE",
+    "name": "Sai Life Sciences",
+    "cap": "Small Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🔬",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "EMCURE",
+    "name": "Emcure Pharmaceuticals",
+    "cap": "Small Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "ERIS",
+    "name": "Eris Lifesciences",
+    "cap": "Micro Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "SHILPAMED",
+    "name": "Shilpa Medicare",
+    "cap": "Micro Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🔬",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "PFIZER",
+    "name": "Pfizer India",
+    "cap": "Micro Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "ASTRAMICRO",
+    "name": "Astra Microwave Products",
+    "cap": "Micro Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🛰️",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "JUBLPHARMA",
+    "name": "Jubilant Pharmova",
+    "cap": "Micro Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "💊",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  },
+  {
+    "symbol": "GRWRHITECH",
+    "name": "Garware Hi-Tech Films",
+    "cap": "Micro Cap",
+    "sector": "Corporate fundamentals",
+    "emoji": "🏢",
+    "dataset": "Set 2",
+    "model_track": "Growth prediction",
+    "model_available": true
+  }
+]

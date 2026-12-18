@@ -1,0 +1,820 @@
+{
+  "dataset": {
+    "companies": 24,
+    "quarters": [
+      "2025-12-31",
+      "2026-03-31",
+      "2026-06-30",
+      "2026-09-30"
+    ],
+    "rows": 96,
+    "transitions": 72,
+    "transformer_sequences": 48,
+    "missing": {
+      "Announcement_Time_IST": 43,
+      "Futures_Proxy_Return_Pct": 52,
+      "Futures_Proxy_Label": 52,
+      "Spot_Event_Return_Pct": 96,
+      "Spot_Event_Label": 96
+    },
+    "financial_scope": {
+      "consolidated": 88,
+      "standalone": 8
+    },
+    "profit_metric_types": {
+      "Financing Profit": 16,
+      "Operating Profit": 80
+    }
+  },
+  "problem": {
+    "regression": "next-quarter revenue growth (as a decimal; reported metrics in percentage points)",
+    "classification": "1 when next-quarter revenue growth > current-quarter revenue growth; else 0",
+    "leakage_rule": "features from quarter t only; target from t+1; final holdout Sep-2026"
+  },
+  "category_models": {
+    "Large Cap": {
+      "cap": "Large Cap",
+      "n_train": 12,
+      "n_holdout": 6,
+      "n_all_labeled": 18,
+      "classification_train_positive": 7,
+      "classification_test_positive": 3,
+      "regression": {
+        "Persistence baseline": {
+          "mae_percentage_points": 7.36,
+          "rmse_percentage_points": 14.009,
+          "r2": -9.7012
+        },
+        "Train-mean baseline": {
+          "mae_percentage_points": 5.275,
+          "rmse_percentage_points": 6.794,
+          "r2": -1.5171
+        },
+        "Ridge": {
+          "mae_percentage_points": 4.19,
+          "rmse_percentage_points": 4.674,
+          "r2": -0.191
+        },
+        "Random Forest": {
+          "mae_percentage_points": 5.358,
+          "rmse_percentage_points": 6.019,
+          "r2": -0.9754
+        }
+      },
+      "classification": {
+        "Majority baseline": {
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "f1": 0.6667,
+          "confusion_0_1": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "roc_auc": 0.5
+        },
+        "Logistic Regression": {
+          "accuracy": 0.8333,
+          "balanced_accuracy": 0.8333,
+          "f1": 0.8571,
+          "confusion_0_1": [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "roc_auc": 0.8889
+        },
+        "Random Forest": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1": 1.0,
+          "confusion_0_1": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "roc_auc": 1.0
+        }
+      },
+      "holdout": [
+        {
+          "symbol": "BAJFINANCE",
+          "true_revenue_growth_pct": 5.962,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": 0.889,
+          "rf_prediction_pct": -2.725,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "LT",
+          "true_revenue_growth_pct": 15.908,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 10.734,
+          "rf_prediction_pct": 7.092,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "HINDUNILVR",
+          "true_revenue_growth_pct": 5.104,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": 1.957,
+          "rf_prediction_pct": 0.995,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "KOTAKBANK",
+          "true_revenue_growth_pct": 8.178,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 1.83,
+          "rf_prediction_pct": 2.23,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "INFY",
+          "true_revenue_growth_pct": 2.143,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": 2.215,
+          "rf_prediction_pct": 3.595,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "SUNPHARMA",
+          "true_revenue_growth_pct": 5.876,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 0.55,
+          "rf_prediction_pct": 2.738,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        }
+      ]
+    },
+    "Mid Cap": {
+      "cap": "Mid Cap",
+      "n_train": 12,
+      "n_holdout": 6,
+      "n_all_labeled": 18,
+      "classification_train_positive": 6,
+      "classification_test_positive": 4,
+      "regression": {
+        "Persistence baseline": {
+          "mae_percentage_points": 9.574,
+          "rmse_percentage_points": 12.487,
+          "r2": -19.3876
+        },
+        "Train-mean baseline": {
+          "mae_percentage_points": 7.291,
+          "rmse_percentage_points": 7.798,
+          "r2": -6.9509
+        },
+        "Ridge": {
+          "mae_percentage_points": 7.413,
+          "rmse_percentage_points": 7.771,
+          "r2": -6.8949
+        },
+        "Random Forest": {
+          "mae_percentage_points": 6.489,
+          "rmse_percentage_points": 7.154,
+          "r2": -5.6916
+        }
+      },
+      "classification": {
+        "Majority baseline": {
+          "accuracy": 0.6667,
+          "balanced_accuracy": 0.5,
+          "f1": 0.8,
+          "confusion_0_1": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "roc_auc": 0.5
+        },
+        "Logistic Regression": {
+          "accuracy": 0.6667,
+          "balanced_accuracy": 0.75,
+          "f1": 0.6667,
+          "confusion_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "roc_auc": 0.875
+        },
+        "Random Forest": {
+          "accuracy": 0.8333,
+          "balanced_accuracy": 0.875,
+          "f1": 0.8571,
+          "confusion_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "roc_auc": 0.75
+        }
+      },
+      "holdout": [
+        {
+          "symbol": "MANKIND",
+          "true_revenue_growth_pct": 7.616,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": 1.236,
+          "rf_prediction_pct": 3.278,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "ABCAPITAL",
+          "true_revenue_growth_pct": 14.967,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 6.002,
+          "rf_prediction_pct": 4.652,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "GVT&D",
+          "true_revenue_growth_pct": 10.403,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": 2.643,
+          "rf_prediction_pct": 5.111,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "PAYTM",
+          "true_revenue_growth_pct": 8.17,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 4.954,
+          "rf_prediction_pct": 5.845,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "HEROMOTOCO",
+          "true_revenue_growth_pct": 14.048,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 3.264,
+          "rf_prediction_pct": 3.524,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "AUROPHARMA",
+          "true_revenue_growth_pct": 12.164,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 4.79,
+          "rf_prediction_pct": 6.024,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 1
+        }
+      ]
+    },
+    "Small Cap": {
+      "cap": "Small Cap",
+      "n_train": 12,
+      "n_holdout": 6,
+      "n_all_labeled": 18,
+      "classification_train_positive": 5,
+      "classification_test_positive": 5,
+      "regression": {
+        "Persistence baseline": {
+          "mae_percentage_points": 10.763,
+          "rmse_percentage_points": 15.485,
+          "r2": -1.306
+        },
+        "Train-mean baseline": {
+          "mae_percentage_points": 8.645,
+          "rmse_percentage_points": 10.282,
+          "r2": -0.0167
+        },
+        "Ridge": {
+          "mae_percentage_points": 7.477,
+          "rmse_percentage_points": 9.269,
+          "r2": 0.1737
+        },
+        "Random Forest": {
+          "mae_percentage_points": 5.767,
+          "rmse_percentage_points": 7.324,
+          "r2": 0.4841
+        }
+      },
+      "classification": {
+        "Majority baseline": {
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "confusion_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "roc_auc": 0.5
+        },
+        "Logistic Regression": {
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.3,
+          "f1": 0.6667,
+          "confusion_0_1": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "roc_auc": 0.4
+        },
+        "Random Forest": {
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.3,
+          "f1": 0.6667,
+          "confusion_0_1": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "roc_auc": 0.4
+        }
+      },
+      "holdout": [
+        {
+          "symbol": "GLAND",
+          "true_revenue_growth_pct": 1.889,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": 11.551,
+          "rf_prediction_pct": 2.146,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "CPPLUS",
+          "true_revenue_growth_pct": 24.536,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 15.915,
+          "rf_prediction_pct": 23.412,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "AEGISLOG",
+          "true_revenue_growth_pct": -6.109,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 11.002,
+          "rf_prediction_pct": 1.05,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "POONAWALLA",
+          "true_revenue_growth_pct": 12.618,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 11.358,
+          "rf_prediction_pct": 4.208,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "SAILIFE",
+          "true_revenue_growth_pct": 18.953,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 11.706,
+          "rf_prediction_pct": 5.503,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "EMCURE",
+          "true_revenue_growth_pct": 9.302,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 8.344,
+          "rf_prediction_pct": 5.101,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        }
+      ]
+    },
+    "Micro Cap": {
+      "cap": "Micro Cap",
+      "n_train": 12,
+      "n_holdout": 6,
+      "n_all_labeled": 18,
+      "classification_train_positive": 5,
+      "classification_test_positive": 5,
+      "regression": {
+        "Persistence baseline": {
+          "mae_percentage_points": 25.463,
+          "rmse_percentage_points": 46.526,
+          "r2": -8.2223
+        },
+        "Train-mean baseline": {
+          "mae_percentage_points": 10.01,
+          "rmse_percentage_points": 17.237,
+          "r2": -0.2658
+        },
+        "Ridge": {
+          "mae_percentage_points": 6.622,
+          "rmse_percentage_points": 11.248,
+          "r2": 0.461
+        },
+        "Random Forest": {
+          "mae_percentage_points": 5.695,
+          "rmse_percentage_points": 8.126,
+          "r2": 0.7187
+        }
+      },
+      "classification": {
+        "Majority baseline": {
+          "accuracy": 0.1667,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "confusion_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "roc_auc": 0.5
+        },
+        "Logistic Regression": {
+          "accuracy": 0.8333,
+          "balanced_accuracy": 0.9,
+          "f1": 0.8889,
+          "confusion_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "roc_auc": 0.8
+        },
+        "Random Forest": {
+          "accuracy": 0.6667,
+          "balanced_accuracy": 0.8,
+          "f1": 0.75,
+          "confusion_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "roc_auc": 1.0
+        }
+      },
+      "holdout": [
+        {
+          "symbol": "ERIS",
+          "true_revenue_growth_pct": 2.176,
+          "true_acceleration": 0,
+          "ridge_prediction_pct": -4.439,
+          "rf_prediction_pct": -1.497,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "SHILPAMED",
+          "true_revenue_growth_pct": 13.519,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 14.553,
+          "rf_prediction_pct": 14.826,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "PFIZER",
+          "true_revenue_growth_pct": 11.332,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 10.487,
+          "rf_prediction_pct": 2.71,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "ASTRAMICRO",
+          "true_revenue_growth_pct": 48.588,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 22.345,
+          "rf_prediction_pct": 31.295,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        },
+        {
+          "symbol": "JUBLPHARMA",
+          "true_revenue_growth_pct": 6.326,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 6.331,
+          "rf_prediction_pct": 5.759,
+          "logit_prediction": 0,
+          "rf_acceleration_prediction": 0
+        },
+        {
+          "symbol": "GRWRHITECH",
+          "true_revenue_growth_pct": 9.953,
+          "true_acceleration": 1,
+          "ridge_prediction_pct": 14.941,
+          "rf_prediction_pct": 7.245,
+          "logit_prediction": 1,
+          "rf_acceleration_prediction": 1
+        }
+      ]
+    }
+  },
+  "future_forecasts": [
+    {
+      "symbol": "BAJFINANCE",
+      "cap": "Large Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 3.117,
+      "acceleration_probability": 0.3718,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "cap": "Large Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 2.074,
+      "acceleration_probability": 0.3283,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "INFY",
+      "cap": "Large Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 3.249,
+      "acceleration_probability": 0.3835,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "cap": "Large Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 4.701,
+      "acceleration_probability": 0.9495,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "LT",
+      "cap": "Large Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": -3.045,
+      "acceleration_probability": 0.0943,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "cap": "Large Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 4.17,
+      "acceleration_probability": 0.3506,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "cap": "Mid Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 4.537,
+      "acceleration_probability": 0.1258,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "cap": "Mid Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 4.77,
+      "acceleration_probability": 0.1418,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "GVT&D",
+      "cap": "Mid Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 6.686,
+      "acceleration_probability": 0.5002,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "cap": "Mid Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 6.937,
+      "acceleration_probability": 0.1725,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "MANKIND",
+      "cap": "Mid Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 6.361,
+      "acceleration_probability": 0.2402,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "PAYTM",
+      "cap": "Mid Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 5.813,
+      "acceleration_probability": 0.4527,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "cap": "Small Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 16.178,
+      "acceleration_probability": 0.5857,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "CPPLUS",
+      "cap": "Small Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 7.358,
+      "acceleration_probability": 0.4188,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "EMCURE",
+      "cap": "Small Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 7.868,
+      "acceleration_probability": 0.5343,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "GLAND",
+      "cap": "Small Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 10.172,
+      "acceleration_probability": 0.5769,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "POONAWALLA",
+      "cap": "Small Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 9.257,
+      "acceleration_probability": 0.3723,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "SAILIFE",
+      "cap": "Small Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 4.834,
+      "acceleration_probability": 0.4466,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "ASTRAMICRO",
+      "cap": "Micro Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 4.907,
+      "acceleration_probability": 0.2289,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "ERIS",
+      "cap": "Micro Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 5.117,
+      "acceleration_probability": 0.2575,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "GRWRHITECH",
+      "cap": "Micro Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 2.31,
+      "acceleration_probability": 0.4295,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "JUBLPHARMA",
+      "cap": "Micro Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": -1.894,
+      "acceleration_probability": 0.1975,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "PFIZER",
+      "cap": "Micro Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 6.647,
+      "acceleration_probability": 0.9967,
+      "status": "unobserved/experimental; not trading advice"
+    },
+    {
+      "symbol": "SHILPAMED",
+      "cap": "Micro Cap",
+      "asof_quarter": "2026-09-30",
+      "target_quarter": "2026-12-31",
+      "forecast_growth_pct": 2.201,
+      "acceleration_probability": 0.3494,
+      "status": "unobserved/experimental; not trading advice"
+    }
+  ],
+  "pooled_transformer_comparison": {
+    "status": "experimental / very small training set",
+    "train_n": 24,
+    "holdout_n": 24,
+    "epochs": 90,
+    "transformer": {
+      "mae_percentage_points": 8.569,
+      "rmse_percentage_points": 11.298,
+      "r2": -0.2813
+    },
+    "matched_ridge": {
+      "mae_percentage_points": 8.569,
+      "rmse_percentage_points": 10.488,
+      "r2": -0.1042
+    },
+    "persistence": {
+      "mae_percentage_points": 13.29,
+      "rmse_percentage_points": 26.252,
+      "r2": -5.9178
+    },
+    "caution": "One chronological holdout, 24 training sequences. No robust generalization claim."
+  }
+}

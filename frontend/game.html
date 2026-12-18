@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101a">
+  <title>SignalForge PRO 7.1 | Financial Intelligence Platform</title>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/styles71.css">
+</head>
+<body>
+<div id="game-root">
+  <div style="color:#d8e8f4;font:13px system-ui;padding:60px;text-align:center;background:#07101a;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px">
+    <div style="width:36px;height:36px;border:2px solid #1e3347;border-top-color:#2dd4bf;border-radius:50%;animation:spin 0.7s linear infinite"></div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#2dd4bf">SIGNALFORGE PRO 7.1</div>
+    <div style="font-size:12px;color:#5a7589">Initialising platform…</div>
+  </div>
+</div>
+<style>
+  @keyframes spin { to { transform: rotate(360deg); } }
+  body { margin: 0; padding: 0; background: #07101a; }
+</style>
+<script src="/public/vendor/react.production.min.js"></script>
+<script src="/public/vendor/react-dom.production.min.js"></script>
+<script src="/src/game.js?v=71"></script>
+</body>
+</html>

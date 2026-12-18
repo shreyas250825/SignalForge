@@ -1,0 +1,1015 @@
+{
+  "meta": {
+    "module": "Earnings Reaction Challenge",
+    "model_selection": "Mean baseline",
+    "training_events": 107,
+    "validation_events": 19,
+    "test_events": 38,
+    "prediction_time": "Close preceding earnings-reaction session (Te-1)",
+    "target": "reaction-day close-to-close return (%)",
+    "quality": "NSE archive metadata, original filing PDFs not uniformly reviewed",
+    "note": "Historical research results. Not investment recommendations."
+  },
+  "regression_metrics": {
+    "Mean baseline": {
+      "validation_mae_pp": 2.8569476068792556,
+      "test_mae_pp": 3.480640533997273,
+      "test_rmse_pp": 5.312140116206718,
+      "test_direction_accuracy": 0.3684210526315789,
+      "n_train": 107,
+      "n_validation": 19,
+      "n_test": 38
+    },
+    "Ridge": {
+      "validation_mae_pp": 3.6928906307758105,
+      "test_mae_pp": 3.8242814350870646,
+      "test_rmse_pp": 5.5211037771241624,
+      "test_direction_accuracy": 0.6052631578947368,
+      "n_train": 107,
+      "n_validation": 19,
+      "n_test": 38
+    },
+    "Random Forest": {
+      "validation_mae_pp": 3.8109881515566655,
+      "test_mae_pp": 3.5943369267386007,
+      "test_rmse_pp": 5.533422216596465,
+      "test_direction_accuracy": 0.5789473684210527,
+      "n_train": 107,
+      "n_validation": 19,
+      "n_test": 38
+    },
+    "Gradient Boosting": {
+      "validation_mae_pp": 3.7330444589184677,
+      "test_mae_pp": 4.0207073474599895,
+      "test_rmse_pp": 5.8763710838333925,
+      "test_direction_accuracy": 0.4473684210526316,
+      "n_train": 107,
+      "n_validation": 19,
+      "n_test": 38
+    }
+  },
+  "classification_metrics": {
+    "Logistic Regression": {
+      "test_accuracy": 0.4473684210526316,
+      "macro_f1": 0.3459293394777266,
+      "n_test": 38
+    },
+    "Random Forest Classifier": {
+      "test_accuracy": 0.5,
+      "macro_f1": 0.36502546689303905,
+      "n_test": 38
+    }
+  },
+  "events": [
+    {
+      "id": "AMBUJACEM_20260630",
+      "symbol": "AMBUJACEM",
+      "company": "Ambuja Cements",
+      "cap": "Large",
+      "sector": "Cement",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-28",
+      "pre_return_pct": 2.15716628466342,
+      "relative_volume": 1.878031705293695,
+      "silent_days": 19,
+      "actual_return_pct": -1.1486279305761409,
+      "reported_prior_growth": 9.36779881775373,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -2.7032252851815803,
+        "Random Forest": -0.5787253078442136,
+        "Gradient Boosting": 0.1484180203541831
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "AMBUJACEM_20260930",
+      "symbol": "AMBUJACEM",
+      "company": "Ambuja Cements",
+      "cap": "Large",
+      "sector": "Cement",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-29",
+      "pre_return_pct": -6.09625342057987,
+      "relative_volume": 6.487967827144332,
+      "silent_days": 18,
+      "actual_return_pct": 0.9965831088686756,
+      "reported_prior_growth": -7.668383710759059,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -2.903937918637121,
+        "Random Forest": -0.2889820529046551,
+        "Gradient Boosting": -0.5968351839896673
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "BRITANNIA_20260630",
+      "symbol": "BRITANNIA",
+      "company": "Britannia Industries",
+      "cap": "Large",
+      "sector": "Food",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-07",
+      "pre_return_pct": 6.75216568908025,
+      "relative_volume": 1.3742879803185153,
+      "silent_days": 27,
+      "actual_return_pct": 1.9615099925980757,
+      "reported_prior_growth": 6.475631768953059,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.5655495533462198,
+        "Random Forest": -0.4010360729901536,
+        "Gradient Boosting": -0.22712313707838966
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "BRITANNIA_20260930",
+      "symbol": "BRITANNIA",
+      "company": "Britannia Industries",
+      "cap": "Large",
+      "sector": "Food",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-06",
+      "pre_return_pct": 3.11179719849896,
+      "relative_volume": 2.200591440236834,
+      "silent_days": 24,
+      "actual_return_pct": -3.921446747115148,
+      "reported_prior_growth": 8.178277801817389,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.7697464699212737,
+        "Random Forest": -0.3283218464387293,
+        "Gradient Boosting": -0.29985194123198317
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "CAMS_20260630",
+      "symbol": "CAMS",
+      "company": "CAMS",
+      "cap": "Small",
+      "sector": "Financial services",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-03",
+      "pre_return_pct": 0.43004778429388996,
+      "relative_volume": 1.339790919317227,
+      "silent_days": 23,
+      "actual_return_pct": -0.6468707416415577,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.8296393537988611,
+        "Random Forest": -0.5534572037062794,
+        "Gradient Boosting": -1.4327772705293131
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "CAMS_20260930",
+      "symbol": "CAMS",
+      "company": "CAMS",
+      "cap": "Small",
+      "sector": "Financial services",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-30",
+      "pre_return_pct": 3.8673615714696,
+      "relative_volume": 1.2968482183466303,
+      "silent_days": 19,
+      "actual_return_pct": -6.219961313694813,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.435498777009232,
+        "Random Forest": -0.8299989603624007,
+        "Gradient Boosting": -0.8025965534221788
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "CHENNPETRO_20260630",
+      "symbol": "CHENNPETRO",
+      "company": "Chennai Petroleum",
+      "cap": "Small",
+      "sector": "Refining",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-23",
+      "pre_return_pct": 13.10213409511006,
+      "relative_volume": 7.079264819196547,
+      "silent_days": 16,
+      "actual_return_pct": -2.920930953078537,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.9108255265953773,
+        "Random Forest": -2.2449534833495144,
+        "Gradient Boosting": -1.387722951122924
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Flat",
+        "Random Forest Classifier": "Flat"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "CHENNPETRO_20260930",
+      "symbol": "CHENNPETRO",
+      "company": "Chennai Petroleum",
+      "cap": "Small",
+      "sector": "Refining",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-22",
+      "pre_return_pct": 0.14620279757385002,
+      "relative_volume": 10.22563110047912,
+      "silent_days": 13,
+      "actual_return_pct": 1.063682355877146,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.575864196742677,
+        "Random Forest": -2.4159311139828663,
+        "Gradient Boosting": -5.22297430686191
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Flat"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "EMAMILTD_20260630",
+      "symbol": "EMAMILTD",
+      "company": "Emami",
+      "cap": "Small",
+      "sector": "Consumer goods",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-04",
+      "pre_return_pct": 0.42048268976887004,
+      "relative_volume": 1.976328489795412,
+      "silent_days": 24,
+      "actual_return_pct": -3.497539948118368,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.27528699598602435,
+        "Random Forest": 0.056901334327668245,
+        "Gradient Boosting": 0.105803353847271
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Flat",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "EMAMILTD_20260930",
+      "symbol": "EMAMILTD",
+      "company": "Emami",
+      "cap": "Small",
+      "sector": "Consumer goods",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-05",
+      "pre_return_pct": 0.60678663146053,
+      "relative_volume": 1.3453786206626692,
+      "silent_days": 23,
+      "actual_return_pct": 1.756904703367811,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.518965027185897,
+        "Random Forest": 0.15915347696874954,
+        "Gradient Boosting": 0.105803353847271
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Flat",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "FINCABLES_20260630",
+      "symbol": "FINCABLES",
+      "company": "Finolex Cables",
+      "cap": "Small",
+      "sector": "Electrical",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-11",
+      "pre_return_pct": -9.52198025397834,
+      "relative_volume": 0.919027961591993,
+      "silent_days": 29,
+      "actual_return_pct": 14.158121144812927,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.4696433038133147,
+        "Random Forest": -1.5270964359587171,
+        "Gradient Boosting": -0.8932957711360753
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "FINCABLES_20260930",
+      "symbol": "FINCABLES",
+      "company": "Finolex Cables",
+      "cap": "Small",
+      "sector": "Electrical",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-09",
+      "pre_return_pct": -24.77418718412424,
+      "relative_volume": 1.6045534174213865,
+      "silent_days": 25,
+      "actual_return_pct": 12.9605888555511,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 1.2674094661868662,
+        "Random Forest": 4.022636600145692,
+        "Gradient Boosting": 4.904696606589097
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GABRIEL_20260630",
+      "symbol": "GABRIEL",
+      "company": "Gabriel India",
+      "cap": "Micro",
+      "sector": "Auto components",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-22",
+      "pre_return_pct": 20.10812492938091,
+      "relative_volume": 8.375467253585214,
+      "silent_days": 15,
+      "actual_return_pct": -4.292919337412728,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 3.5758372292813165,
+        "Random Forest": 5.164805028539605,
+        "Gradient Boosting": 9.015836835763059
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GABRIEL_20260930",
+      "symbol": "GABRIEL",
+      "company": "Gabriel India",
+      "cap": "Micro",
+      "sector": "Auto components",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-02",
+      "pre_return_pct": 6.20062455257148,
+      "relative_volume": 4.673272340996924,
+      "silent_days": 20,
+      "actual_return_pct": 1.3193060351591304,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 2.735096940250105,
+        "Random Forest": 0.9647445709691097,
+        "Gradient Boosting": 1.5515383829956877
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GALAXYSURF_20260630",
+      "symbol": "GALAXYSURF",
+      "company": "Galaxy Surfactants",
+      "cap": "Micro",
+      "sector": "Chemicals",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-14",
+      "pre_return_pct": 7.73812857875339,
+      "relative_volume": 2.8165863358333154,
+      "silent_days": 32,
+      "actual_return_pct": 19.996170572498237,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 0.36327433771829654,
+        "Random Forest": 0.261428254943584,
+        "Gradient Boosting": 0.3325019477359092
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GALAXYSURF_20260930",
+      "symbol": "GALAXYSURF",
+      "company": "Galaxy Surfactants",
+      "cap": "Micro",
+      "sector": "Chemicals",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-05",
+      "pre_return_pct": -2.8163527039051997,
+      "relative_volume": 5.336780417148051,
+      "silent_days": 23,
+      "actual_return_pct": -4.58735728094515,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 2.6122287432600535,
+        "Random Forest": 4.936829603277381,
+        "Gradient Boosting": 5.774438281380785
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GATEWAY_20260630",
+      "symbol": "GATEWAY",
+      "company": "Gateway Distriparks",
+      "cap": "Micro",
+      "sector": "Logistics",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-05",
+      "pre_return_pct": 3.19793438951931,
+      "relative_volume": 2.238943792192477,
+      "silent_days": 25,
+      "actual_return_pct": -6.348413058363366,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 1.4072092828829916,
+        "Random Forest": 0.8168455319153594,
+        "Gradient Boosting": 1.5101335474740056
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GATEWAY_20260930",
+      "symbol": "GATEWAY",
+      "company": "Gateway Distriparks",
+      "cap": "Micro",
+      "sector": "Logistics",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-28",
+      "pre_return_pct": -11.62567088897838,
+      "relative_volume": 4.024821833486902,
+      "silent_days": 17,
+      "actual_return_pct": -0.021748501555615,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 1.8923113941418426,
+        "Random Forest": 1.5287649972538833,
+        "Gradient Boosting": 1.980363224451359
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GODREJCP_20260630",
+      "symbol": "GODREJCP",
+      "company": "Godrej Consumer Products",
+      "cap": "Large",
+      "sector": "Consumer goods",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-07",
+      "pre_return_pct": 6.663380156927171,
+      "relative_volume": 2.208152342297789,
+      "silent_days": 27,
+      "actual_return_pct": -2.5341247243199128,
+      "reported_prior_growth": 10.98463289698349,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 0.3775286538241133,
+        "Random Forest": -0.19209037212266175,
+        "Gradient Boosting": 0.6376673817604452
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GODREJCP_20260930",
+      "symbol": "GODREJCP",
+      "company": "Godrej Consumer Products",
+      "cap": "Large",
+      "sector": "Consumer goods",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-30",
+      "pre_return_pct": -1.5294123766318,
+      "relative_volume": 1.337336359156445,
+      "silent_days": 19,
+      "actual_return_pct": -2.27001399844778,
+      "reported_prior_growth": 15.37411250682687,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 0.7932984114215214,
+        "Random Forest": 0.3479363224725126,
+        "Gradient Boosting": 1.0990934000164692
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GRSE_20260630",
+      "symbol": "GRSE",
+      "company": "GRSE",
+      "cap": "Micro",
+      "sector": "Shipbuilding",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-29",
+      "pre_return_pct": -4.23666357119378,
+      "relative_volume": 0.6673919127221608,
+      "silent_days": 20,
+      "actual_return_pct": 0.5898821951855642,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 1.284110240510651,
+        "Random Forest": 0.567150953650825,
+        "Gradient Boosting": 1.3818467837279582
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "GRSE_20260930",
+      "symbol": "GRSE",
+      "company": "GRSE",
+      "cap": "Micro",
+      "sector": "Shipbuilding",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-11",
+      "pre_return_pct": 0.74248114201288,
+      "relative_volume": 11.465964682409073,
+      "silent_days": 26,
+      "actual_return_pct": 1.241972770785495,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": 2.4075825961097532,
+        "Random Forest": 0.15654577571507444,
+        "Gradient Boosting": 0.504346427581397
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "INDIGO_20260630",
+      "symbol": "INDIGO",
+      "company": "InterGlobe Aviation",
+      "cap": "Large",
+      "sector": "Aviation",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-24",
+      "pre_return_pct": -6.42463133555256,
+      "relative_volume": 1.5648107203965784,
+      "silent_days": 17,
+      "actual_return_pct": -0.7663979297302678,
+      "reported_prior_growth": 1.29107981220657,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -4.486391736330923,
+        "Random Forest": -0.6893208861076954,
+        "Gradient Boosting": -1.7326319940401573
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "INDIGO_20260930",
+      "symbol": "INDIGO",
+      "company": "InterGlobe Aviation",
+      "cap": "Large",
+      "sector": "Aviation",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-30",
+      "pre_return_pct": -6.19983948635634,
+      "relative_volume": 2.7029525860533705,
+      "silent_days": 19,
+      "actual_return_pct": 4.333691928475936,
+      "reported_prior_growth": 19.94535519125683,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.2582927576160223,
+        "Random Forest": -0.5146134954353773,
+        "Gradient Boosting": -1.6343633383108
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "IRCTC_20260630",
+      "symbol": "IRCTC",
+      "company": "IRCTC",
+      "cap": "Mid",
+      "sector": "Rail services",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-13",
+      "pre_return_pct": 2.11771426724697,
+      "relative_volume": 2.9921336707770547,
+      "silent_days": 31,
+      "actual_return_pct": -1.7719732090114708,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.7893794603370194,
+        "Random Forest": -0.2573090400806265,
+        "Gradient Boosting": -0.12880644788442905
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Flat",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "IRCTC_20260930",
+      "symbol": "IRCTC",
+      "company": "IRCTC",
+      "cap": "Mid",
+      "sector": "Rail services",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-13",
+      "pre_return_pct": 3.41458465501901,
+      "relative_volume": 7.339593328698081,
+      "silent_days": 28,
+      "actual_return_pct": -2.8134620780464603,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.1802358952255016,
+        "Random Forest": -0.33629782536038727,
+        "Gradient Boosting": 0.5596638722053541
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "IREDA_20260630",
+      "symbol": "IREDA",
+      "company": "IREDA",
+      "cap": "Mid",
+      "sector": "Finance",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-04",
+      "pre_return_pct": -4.421480091511,
+      "relative_volume": 1.0639216374583889,
+      "silent_days": 24,
+      "actual_return_pct": -2.1544719457583734,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.47775636445827924,
+        "Random Forest": -0.10586807409964809,
+        "Gradient Boosting": -0.3395568335485482
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "IREDA_20260930",
+      "symbol": "IREDA",
+      "company": "IREDA",
+      "cap": "Mid",
+      "sector": "Finance",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-21",
+      "pre_return_pct": -4.602434970991149,
+      "relative_volume": 1.2726326655418785,
+      "silent_days": 12,
+      "actual_return_pct": -2.7595292060653325,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.3887009658245531,
+        "Random Forest": 0.21496771285014002,
+        "Gradient Boosting": 0.4340374808252442
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "IRFC_20260630",
+      "symbol": "IRFC",
+      "company": "Indian Railway Finance Corporation",
+      "cap": "Large",
+      "sector": "Finance",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-30",
+      "pre_return_pct": -1.54644700890918,
+      "relative_volume": 1.01978258643239,
+      "silent_days": 21,
+      "actual_return_pct": -0.2356106451103578,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.5836433007864166,
+        "Random Forest": -0.07745539878276578,
+        "Gradient Boosting": 0.5838121151726499
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "IRFC_20260930",
+      "symbol": "IRFC",
+      "company": "Indian Railway Finance Corporation",
+      "cap": "Large",
+      "sector": "Finance",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-15",
+      "pre_return_pct": 0.59283764900072,
+      "relative_volume": 2.228020560819336,
+      "silent_days": 9,
+      "actual_return_pct": -1.065828121072838,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.9001875286608985,
+        "Random Forest": -0.2759607530450341,
+        "Gradient Boosting": -0.7206682754953404
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Flat",
+        "Random Forest Classifier": "Flat"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "ITCHOTELS_20260630",
+      "symbol": "ITCHOTELS",
+      "company": "ITC Hotels",
+      "cap": "Mid",
+      "sector": "Hotels",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-16",
+      "pre_return_pct": 1.94455241579118,
+      "relative_volume": 1.4132037530376835,
+      "silent_days": 11,
+      "actual_return_pct": -5.106550817736851,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.2409376031545996,
+        "Random Forest": 0.0956573094902369,
+        "Gradient Boosting": 0.44895348447536293
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "ITCHOTELS_20260930",
+      "symbol": "ITCHOTELS",
+      "company": "ITC Hotels",
+      "cap": "Mid",
+      "sector": "Hotels",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-26",
+      "pre_return_pct": -4.80107515285749,
+      "relative_volume": 2.7545493427093493,
+      "silent_days": 15,
+      "actual_return_pct": 5.158398437500001,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.3336892967824668,
+        "Random Forest": 0.24278008919773936,
+        "Gradient Boosting": 0.4340374808252442
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "JKCEMENT_20260630",
+      "symbol": "JKCEMENT",
+      "company": "JK Cement",
+      "cap": "Mid",
+      "sector": "Cement",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-20",
+      "pre_return_pct": -0.6141062881599699,
+      "relative_volume": 3.2501447832558763,
+      "silent_days": 13,
+      "actual_return_pct": 1.150064923019848,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.3556674310419769,
+        "Random Forest": -0.37201035498663876,
+        "Gradient Boosting": -0.7589871649915634
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "JKCEMENT_20260930",
+      "symbol": "JKCEMENT",
+      "company": "JK Cement",
+      "cap": "Mid",
+      "sector": "Cement",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-26",
+      "pre_return_pct": -4.37352245862884,
+      "relative_volume": 9.297115747001577,
+      "silent_days": 15,
+      "actual_return_pct": 1.668726823238566,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.4772485242896137,
+        "Random Forest": -0.18057884857901044,
+        "Gradient Boosting": -0.9747334089867397
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Up",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "JSL_20260630",
+      "symbol": "JSL",
+      "company": "Jindal Stainless",
+      "cap": "Mid",
+      "sector": "Steel",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-08-03",
+      "pre_return_pct": 6.0853174961339604,
+      "relative_volume": 1.074628863651422,
+      "silent_days": 23,
+      "actual_return_pct": -0.4218809913244059,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.2600762322270082,
+        "Random Forest": -0.46261264653953327,
+        "Gradient Boosting": -0.46127640858861324
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "JSL_20260930",
+      "symbol": "JSL",
+      "company": "Jindal Stainless",
+      "cap": "Mid",
+      "sector": "Steel",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-10-22",
+      "pre_return_pct": -1.8263344886513302,
+      "relative_volume": 0.8772588257297105,
+      "silent_days": 13,
+      "actual_return_pct": -3.2844941173339013,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -0.3480119486832583,
+        "Random Forest": -0.1874482859359072,
+        "Gradient Boosting": -0.3395568335485482
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Flat",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "TATACHEM_20260630",
+      "symbol": "TATACHEM",
+      "company": "Tata Chemicals",
+      "cap": "Small",
+      "sector": "Chemicals",
+      "quarter": "2026-06-30",
+      "reaction_date": "2026-07-28",
+      "pre_return_pct": -2.38144947304483,
+      "relative_volume": 1.6755585333189555,
+      "silent_days": 19,
+      "actual_return_pct": -3.519821971921908,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.7660688401065228,
+        "Random Forest": -0.2676749668515633,
+        "Gradient Boosting": 0.20022598034947173
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Down"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    },
+    {
+      "id": "TATACHEM_20260930",
+      "symbol": "TATACHEM",
+      "company": "Tata Chemicals",
+      "cap": "Small",
+      "sector": "Chemicals",
+      "quarter": "2026-09-30",
+      "reaction_date": "2026-11-09",
+      "pre_return_pct": -0.65418266745338,
+      "relative_volume": 4.415370100066464,
+      "silent_days": 25,
+      "actual_return_pct": -0.444483027866173,
+      "reported_prior_growth": null,
+      "predictions": {
+        "Mean baseline": 0.11542778487104109,
+        "Ridge": -1.2253698770911088,
+        "Random Forest": 0.2922560197041322,
+        "Gradient Boosting": 0.09880806989582229
+      },
+      "classification_predictions": {
+        "Logistic Regression": "Down",
+        "Random Forest Classifier": "Up"
+      },
+      "status": "NSE ARCHIVE METADATA (ORIGINAL PDF UNREVIEWED)"
+    }
+  ]
+}
