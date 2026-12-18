@@ -395,7 +395,10 @@ function ModeSelector(props){
           );
         })
       ),
-      h('p',{className:'mode-footer'},'Session mode can be changed at any time from the navigation bar')
+      h('p',{className:'mode-footer'},'Session mode can be changed at any time from the navigation bar'),
+      h('p',{className:'mode-footer',style:{marginTop:'10px'}},
+        h('button',{className:'sf-btn sf-btn-sm sf-btn-ghost',onClick:function(){ props.onIntro&&props.onIntro(); }},icon('arrowLeft',12),' Back to Introduction')
+      )
     )
   );
 }
@@ -512,14 +515,16 @@ var CompanyPicker=(function(_s){
       return (c.name+' '+c.symbol+' '+(c.sector||'')).toLowerCase().indexOf(q.toLowerCase())>=0;
     });
     return h('div',{className:'sf-content'},
-      h('div',{className:'sf-p-sm sf-flex-between',style:{borderBottom:'1px solid var(--sf-border)',marginBottom:'0',background:'var(--sf-bg2)'}},
+      h('div',{className:'sf-p-sm sf-flex-between',style:{borderBottom:'1px solid var(--sf-border)',marginBottom:'0',background:'var(--sf-bg2)',flexWrap:'wrap',gap:'10px'}},
         h('div',null,
           h('p',{className:'sf-eyebrow'},'Step 1 of 5 — Select Company'),
           h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},'Choose a company to begin the financial event simulation.')
         ),
-        h('div',{style:{display:'flex',alignItems:'center',gap:'8px'}},
+        h('div',{style:{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap'}},
+          this.props.onBack && h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.props.onBack(); }}, icon('arrowLeft',12),' Mode'),
+          this.props.onIntro && h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.props.onIntro(); }}, icon('home',12),' Intro'),
           icon('search',14,'sf-dim'),
-          h('input',{className:'sf-input',placeholder:'Search symbol or sector…',value:q,onChange:function(e){self.setState({q:e.target.value});},style:{width:'220px'}})
+          h('input',{className:'sf-input',placeholder:'Search symbol or sector…',value:q,onChange:function(e){self.setState({q:e.target.value});},style:{width:'200px'}})
         )
       ),
       h('div',{className:'company-grid-71'},
@@ -547,13 +552,18 @@ function EventPicker(props){
   if(!evs.length) return h('div',{className:'sf-content sf-p'},
     h('p',{className:'sf-label',style:{marginBottom:'8px'}},'No events available'),
     h('p',{className:'sf-muted',style:{fontSize:'12px'}},'No historical earnings events recorded for '+props.company.symbol+'. Please select a different company.'),
-    h('button',{className:'sf-btn sf-mt',onClick:function(){ props.onBack&&props.onBack(); }}, icon('arrowLeft',14),' Back')
+    h('button',{className:'sf-btn sf-mt',onClick:function(){ props.onBack&&props.onBack(); }}, icon('arrowLeft',14),' Back to Companies')
   );
   return h('div',{className:'sf-content'},
-    h('div',{className:'sf-p-sm',style:{borderBottom:'1px solid var(--sf-border)',background:'var(--sf-bg2)'}},
-      h('p',{className:'sf-eyebrow'},'Step 2 of 5 — Select Historical Event'),
-      h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},
-        props.company.name+' — '+evs.length+' recorded earnings event'+(evs.length!==1?'s':''))
+    h('div',{className:'sf-p-sm sf-flex-between',style:{borderBottom:'1px solid var(--sf-border)',background:'var(--sf-bg2)',flexWrap:'wrap',gap:'8px'}},
+      h('div',null,
+        h('p',{className:'sf-eyebrow'},'Step 2 of 5 — Select Historical Event'),
+        h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},
+          props.company.name+' — '+evs.length+' recorded earnings event'+(evs.length!==1?'s':''))
+      ),
+      h('div',{style:{display:'flex',gap:'8px'}},
+        h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ props.onBack&&props.onBack(); }}, icon('arrowLeft',12),' Change Company')
+      )
     ),
     h('div',{className:'event-list-71'},
       evs.map(function(e){
@@ -596,9 +606,12 @@ var PredictionStage=(function(_s){
     ];
     var pctColor=s.pct>1.5?'var(--sf-green)':s.pct<-1.5?'var(--sf-red)':'var(--sf-text2)';
     return h('div',{className:'sf-content'},
-      h('div',{className:'sf-p-sm',style:{borderBottom:'1px solid var(--sf-border)',background:'var(--sf-bg2)',marginBottom:'0'}},
-        h('p',{className:'sf-eyebrow'},'Step 3 of 5 — Submit Prediction'),
-        h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},'Commit your prediction before the machine learning output is revealed.')
+      h('div',{className:'sf-p-sm sf-flex-between',style:{borderBottom:'1px solid var(--sf-border)',background:'var(--sf-bg2)',marginBottom:'0',flexWrap:'wrap',gap:'8px'}},
+        h('div',null,
+          h('p',{className:'sf-eyebrow'},'Step 3 of 5 — Submit Prediction'),
+          h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},'Commit your prediction before the machine learning output is revealed.')
+        ),
+        h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.props.onBack&&self.props.onBack(); }}, icon('arrowLeft',12),' Change Event')
       ),
       h('div',{className:'pred-layout'},
         // Context panel
@@ -701,9 +714,12 @@ var AIAnalysisStage=(function(_s){
       {label:'Silent Days',val:String(ev.silent_days||'N/A'),w:Math.min(100,(ev.silent_days||0)*8)}
     ];
     return h('div',{className:'sf-content'},
-      h('div',{className:'sf-p-sm',style:{borderBottom:'1px solid var(--sf-border)',background:'var(--sf-bg2)',marginBottom:'0'}},
-        h('p',{className:'sf-eyebrow'},'Step 4 of 5 — ML Model Analysis'),
-        h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},'Comparison of your prediction with the trained machine learning model output.')
+      h('div',{className:'sf-p-sm sf-flex-between',style:{borderBottom:'1px solid var(--sf-border)',background:'var(--sf-bg2)',marginBottom:'0',flexWrap:'wrap',gap:'8px'}},
+        h('div',null,
+          h('p',{className:'sf-eyebrow'},'Step 4 of 5 — ML Model Analysis'),
+          h('p',{className:'sf-muted',style:{fontSize:'11px',marginTop:'4px'}},'Comparison of your prediction with the trained machine learning model output.')
+        ),
+        h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.props.onBack&&self.props.onBack(); }}, icon('arrowLeft',12),' Edit Prediction')
       ),
       h('div',{className:'ai-pred-screen'},
         h('div',{className:'ai-pred-compare'},
@@ -808,6 +824,7 @@ var OutcomeStage=(function(_s){
         ),
         h('div',{className:'reveal-actions'},
           h('button',{className:'sf-btn sf-btn-primary',onClick:function(){ self.props.onNext&&self.props.onNext(); }}, 'Next Event ', icon('arrowRight',14)),
+          h('button',{className:'sf-btn',onClick:function(){ self.props.onChangeCompany&&self.props.onChangeCompany(); }}, icon('arrowLeft',14),' Change Company'),
           h('button',{className:'sf-btn',onClick:function(){ self.props.onRestart&&self.props.onRestart(); }}, icon('reset',14),' New Session')
         )
       )
@@ -1292,12 +1309,34 @@ var GameApp=(function(_s){
 
   GameApp.prototype._renderSimulation=function(){
     var self=this; var s=this.state;
-    if(s.gameStage===0) return h(CompanyPicker,{roster:self._rosterForGame(),onPick:function(c){ self._pickCompany(c); }});
-    if(s.gameStage===1) return h(EventPicker,{events:s.events,company:s.company,onPick:function(e){ self._pickEvent(e); },onBack:function(){ self.setState({gameStage:0}); }});
-    if(s.gameStage===2) return h(PredictionStage,{event:s.event,onPredict:function(p){ self._submitPrediction(p); }});
-    if(s.gameStage===3) return h(AIAnalysisStage,{event:s.event,humanPrediction:s.humanPred,onReveal:function(){ self._revealOutcome(); }});
+    if(s.gameStage===0) return h(CompanyPicker,{
+      roster:self._rosterForGame(),
+      onPick:function(c){ self._pickCompany(c); },
+      onBack:function(){ self.setState({phase:'mode'}); },
+      onIntro:function(){ Speech.stop(); self.setState({phase:'intro'}); }
+    });
+    if(s.gameStage===1) return h(EventPicker,{
+      events:s.events, company:s.company,
+      onPick:function(e){ self._pickEvent(e); },
+      onBack:function(){ self.setState({gameStage:0,company:null}); }
+    });
+    if(s.gameStage===2) return h(PredictionStage,{
+      event:s.event,
+      onPredict:function(p){ self._submitPrediction(p); },
+      onBack:function(){ self.setState({gameStage:1}); }
+    });
+    if(s.gameStage===3) return h(AIAnalysisStage,{
+      event:s.event, humanPrediction:s.humanPred,
+      onReveal:function(){ self._revealOutcome(); },
+      onBack:function(){ self.setState({gameStage:2,humanPred:null}); }
+    });
     if(s.gameStage===4) return h('div',{className:'sf-loading'},h('div',{className:'sf-spin'}),h('p',null,'Processing historical data…'));
-    if(s.gameStage===5) return h(OutcomeStage,{event:s.event,humanPrediction:s.humanPred,result:s.roundResult,onNext:function(){ self._nextRound(); },onRestart:function(){ self._resetSession(); self.setState({gameStage:0}); }});
+    if(s.gameStage===5) return h(OutcomeStage,{
+      event:s.event, humanPrediction:s.humanPred, result:s.roundResult,
+      onNext:function(){ self._nextRound(); },
+      onChangeCompany:function(){ self.setState({gameStage:0,company:null,event:null,humanPred:null,roundResult:null}); },
+      onRestart:function(){ self._resetSession(); self.setState({gameStage:0}); }
+    });
     return null;
   };
 
@@ -1312,7 +1351,7 @@ var GameApp=(function(_s){
 
     // Mode selector
     if(s.phase==='mode') return h('div',{className:s.presMode?'pres-mode':''},
-      h(ModeSelector,{onSelect:function(m){ self.setState({mode:m,phase:'simulation',tab:'simulation'}); }}),
+      h(ModeSelector,{onSelect:function(m){ self.setState({mode:m,phase:'simulation',tab:'simulation'}); }, onIntro:function(){ Speech.stop(); self.setState({phase:'intro'}); }}),
       h(AssistantHelper,{judgeMode:false})
     );
 
@@ -1329,6 +1368,7 @@ var GameApp=(function(_s){
             h('div',{className:'sf-status-dot'}),
             s.mode==='judge'?'Technical Evaluation Mode':'Learning Experience Mode'
           ),
+          h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ Speech.stop(); self.setState({phase:'intro'}); }},icon('home',12),' Intro'),
           h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.setState({phase:'mode'}); }},icon('arrowLeft',12),' Mode'),
           h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.setState({phase:'main',tab:'simulation'}); }},'Skip Walkthrough ',icon('arrowRight',12))
         )
@@ -1364,18 +1404,23 @@ var GameApp=(function(_s){
             h('div',{className:'sf-status-dot'}),
             judgeMode?'Technical Evaluation':'Learning Experience'
           ),
-          h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ Speech.stop(); self.setState({phase:'intro'}); }},icon('home',12),' Intro'),
-          h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.setState({presMode:!s.presMode}); },title:'Toggle Presentation Mode (F11)'},icon('maximize',12),' '+(s.presMode?'Normal':'Present')),
-          h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.setState({phase:'mode'}); }},icon('grid',12),' Mode')
+          h('button',{className:'sf-btn sf-btn-sm',title:'Back to introduction',onClick:function(){ Speech.stop(); self.setState({phase:'intro'}); }},icon('home',12),' Intro'),
+          h('button',{className:'sf-btn sf-btn-sm',title:'Switch mode',onClick:function(){ self.setState({phase:'mode'}); }},icon('grid',12),' Mode'),
+          h('button',{className:'sf-btn sf-btn-sm',title:'Restart simulation',onClick:function(){ self._resetSession(); self.setState({tab:'simulation',gameStage:0}); }},icon('reset',12),' Reset'),
+          h('button',{className:'sf-btn sf-btn-sm',onClick:function(){ self.setState({presMode:!s.presMode}); },title:'Toggle Presentation Mode (F11)'},icon('maximize',12),' '+(s.presMode?'Normal':'Present'))
         )
       ),
       // Session bar
-      h('div',{style:{display:'flex',alignItems:'center',gap:'20px',padding:'8px 24px',background:'var(--sf-bg2)',borderBottom:'1px solid var(--sf-border)',fontSize:'11px',color:'var(--sf-text3)',flexWrap:'wrap'}},
+      h('div',{style:{display:'flex',alignItems:'center',gap:'16px',padding:'8px 24px',background:'var(--sf-bg2)',borderBottom:'1px solid var(--sf-border)',fontSize:'11px',color:'var(--sf-text3)',flexWrap:'wrap'}},
         h('span',null,'Session: '),
         h('span',{style:{color:'var(--sf-blue)'}},icon('user',11),' Human: ',h('strong',null,String(s.session.human))),
         h('span',{style:{color:'var(--sf-cyan)'}},icon('cpu',11),' Model: ',h('strong',null,String(s.session.ai))),
         h('span',null,'Tie: ',h('strong',null,String(s.session.tie))),
         h('span',null,'Events: ',h('strong',null,String(s.session.total))),
+        // Quick navigation shortcuts
+        s.tab==='simulation' && s.gameStage>0 && h('span',{style:{marginLeft:'4px'}},
+          h('button',{className:'sf-btn sf-btn-sm',style:{padding:'3px 8px',fontSize:'10px'},onClick:function(){ self.setState({gameStage:0,company:null,event:null,humanPred:null,roundResult:null}); }},icon('arrowLeft',10),' Companies')
+        ),
         h('div',{style:{marginLeft:'auto',display:'flex',gap:'6px',flexWrap:'wrap'}},
           NAV_TABS.map(function(tab){
             return h('button',{key:tab.id,className:'sf-btn sf-btn-sm '+(s.tab===tab.id?'sf-btn-active':''),
