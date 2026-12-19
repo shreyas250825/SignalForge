@@ -692,16 +692,7 @@ function getSentimentHint(ev){
   else if(prior<0) hints.push('Previous quarter showed a decline — recovery expected by some.');
   else hints.push('Previous quarter growth was modest.');
   // Add financials if available
-  if(ev.lag_pat_yoy!=null){
-    if(ev.lag_pat_yoy>20) hints.push('Prior quarter profit surged +'+ev.lag_pat_yoy.toFixed(0)+'% — market may have set high expectations.');
-    else if(ev.lag_pat_yoy>0) hints.push('Prior quarter profit was up '+ev.lag_pat_yoy.toFixed(0)+'% — steady performance.');
-    else hints.push('Prior quarter profit declined '+ev.lag_pat_yoy.toFixed(0)+'% — recovery in focus.');
-  }
-  if(ev.lag_sales_yoy!=null){
-    if(ev.lag_sales_yoy>15) hints.push('Revenue grew '+ev.lag_sales_yoy.toFixed(0)+'% last quarter — strong top-line momentum.');
-    else if(ev.lag_sales_yoy<0) hints.push('Revenue contracted last quarter — analysts watching for stabilisation.');
-  }
-  return hints.slice(0,4); // cap at 4 hints
+  return hints.slice(0,4);
 }
 
 function getAnalystNote(ev){
@@ -810,28 +801,55 @@ var PredictionStage=(function(_s){
           ),
 
           // Prior quarter financials (Sales, EBITDA, PAT YoY from ML CSV)
-          (ev.lag_sales_yoy!=null || ev.lag_pat_yoy!=null) && h('div',{className:'pred-context-card',style:{padding:'12px 14px'}},
-            h('div',{className:'pcc-title',style:{marginBottom:'8px'}},'Prior Quarter Financials'),
-            h('p',{style:{fontSize:'10px',color:'var(--sf-text3)',marginBottom:'8px',fontStyle:'italic'}},'Reported before this announcement — the market already knew this.'),
+          // Prior quarter financials (from full assignment dataset — all 19 companies)
+          (ev.lag_sales!=null || ev.lag_opm!=null || ev.lag_sales_yoy!=null) && h('div',{className:'pred-context-card',style:{padding:'12px 14px'}},
+            h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'8px'}},
+              h('div',{className:'pcc-title'},'Prior Quarter Financials'),
+              h('div',{style:{display:'flex',gap:'6px',alignItems:'center'}},
+                ev.lag_quarter && h('span',{style:{fontSize:'10px',color:'var(--sf-text3)'}},'Q: '+ev.lag_quarter),
+                ev.fund_label && h('span',{style:{
+                  fontSize:'10px',fontWeight:'700',padding:'2px 7px',borderRadius:'3px',
+                  background:ev.fund_label==='Good'?'rgba(34,197,94,0.1)':ev.fund_label==='Bad'?'rgba(239,68,68,0.1)':'rgba(79,163,224,0.1)',
+                  color:ev.fund_label==='Good'?'var(--sf-green)':ev.fund_label==='Bad'?'var(--sf-red)':'var(--sf-text2)'
+                }}, ev.fund_label)
+              )
+            ),
+            h('p',{style:{fontSize:'10px',color:'var(--sf-text3)',marginBottom:'8px',fontStyle:'italic'}},'Known before this announcement — the market already priced this in.'),
+            ev.lag_sales!=null&&h('div',{className:'pred-fin-row'},
+              h('span',{className:'label'},'Revenue (Prior Qtr)'),
+              h('span',{className:'val'},'₹'+Number(ev.lag_sales).toLocaleString('en-IN')+' Cr')
+            ),
+            ev.lag_pat!=null&&h('div',{className:'pred-fin-row'},
+              h('span',{className:'label'},'Net Profit (PAT)'),
+              h('span',{className:'val',style:{color:(ev.lag_pat||0)>0?'var(--sf-green)':'var(--sf-red)'}},
+                '₹'+Number(ev.lag_pat).toLocaleString('en-IN')+' Cr')
+            ),
+            ev.lag_eps!=null&&h('div',{className:'pred-fin-row'},
+              h('span',{className:'label'},'EPS'),
+              h('span',{className:'val',style:{color:(ev.lag_eps||0)>0?'var(--sf-green)':'var(--sf-red)'}},
+                '₹'+Number(ev.lag_eps).toFixed(2))
+            ),
+            ev.lag_opm!=null&&h('div',{className:'pred-fin-row'},
+              h('span',{className:'label'},'Operating Margin'),
+              h('span',{className:'val',style:{color:(ev.lag_opm||0)>15?'var(--sf-green)':'var(--sf-text)'}},
+                ev.lag_opm.toFixed(1)+'%')
+            ),
+            (ev.lag_sales_yoy!=null || ev.lag_pat_yoy!=null) && h('div',{className:'sf-divider',style:{margin:'8px 0'}}),
+            (ev.lag_sales_yoy!=null || ev.lag_pat_yoy!=null) && h('div',{style:{fontSize:'10px',fontWeight:'700',letterSpacing:'0.6px',color:'var(--sf-text3)',marginBottom:'5px'}},'YEAR-ON-YEAR GROWTH'),
             ev.lag_sales_yoy!=null&&h('div',{className:'pred-fin-row'},
-              h('span',{className:'label'},'Sales Growth (YoY)'),
+              h('span',{className:'label'},'Sales Growth'),
               h('span',{className:'val',style:{color:ev.lag_sales_yoy>5?'var(--sf-green)':ev.lag_sales_yoy<0?'var(--sf-red)':'var(--sf-text)'}},
                 (ev.lag_sales_yoy>0?'+':'')+ev.lag_sales_yoy.toFixed(1)+'%')
             ),
             ev.lag_ebitda_yoy!=null&&h('div',{className:'pred-fin-row'},
-              h('span',{className:'label'},'EBITDA Growth (YoY)'),
+              h('span',{className:'label'},'EBITDA Growth'),
               h('span',{className:'val',style:{color:ev.lag_ebitda_yoy>5?'var(--sf-green)':ev.lag_ebitda_yoy<0?'var(--sf-red)':'var(--sf-text)'}},
                 (ev.lag_ebitda_yoy>0?'+':'')+ev.lag_ebitda_yoy.toFixed(1)+'%')
             ),
             ev.lag_pat_yoy!=null&&h('div',{className:'pred-fin-row'},
-              h('span',{className:'label'},'PAT Growth (YoY)'),
+              h('span',{className:'label'},'PAT Growth'),
               h('span',{className:'val',style:{color:ev.lag_pat_yoy>5?'var(--sf-green)':ev.lag_pat_yoy<0?'var(--sf-red)':'var(--sf-text)'}},
                 (ev.lag_pat_yoy>0?'+':'')+ev.lag_pat_yoy.toFixed(1)+'%')
-            ),
-            ev.swing_pre!=null&&h('div',{className:'pred-fin-row'},
-              h('span',{className:'label'},'Price Swing (Silent Period)'),
-              h('span',{className:'val',style:{color:Math.abs(ev.swing_pre)>5?'var(--sf-gold)':'var(--sf-text)'}},
-                (ev.swing_pre>0?'+':'')+ev.swing_pre.toFixed(2)+'%')
             )
           ),
 

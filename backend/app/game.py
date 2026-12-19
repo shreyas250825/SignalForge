@@ -19,31 +19,112 @@ _ROSTER = json.loads((DATA / 'roster.json').read_text(encoding='utf-8'))
 _EVENTS = json.loads((DATA / 'event_challenges.json').read_text(encoding='utf-8'))
 _EVENT_INDEX = {e['id']: e for e in _EVENTS['events']}
 
-# ── Load prior financial data from ML-ready CSV ───────────────────────────────
-def _load_prior_financials():
-    """Read Lag_Sales_YoY, Lag_EBITDA_YoY, Lag_PAT_YoY from the ML CSV."""
-    csv_path = ROOT / 'backend' / 'data' / 'kaashvi_event_ml_ready.csv'
-    result = {}
-    if not csv_path.exists():
-        return result
+# ── Load assignment financials (from full Excel dataset) ─────────────────────
+def _load_assignment_financials():
+    """Load the comprehensive financial lookup built from the assignment Excel."""
+    json_path = DATA / 'assignment_financials.json'
+    if not json_path.exists():
+        return {}
     try:
-        with csv_path.open('r', encoding='utf-8-sig') as f:
-            for row in csv.DictReader(f):
-                rid = row.get('Record_ID', '').strip()
-                if not rid:
-                    continue
-                def _safe(k):
-                    try: return round(float(row[k]), 2)
-                    except: return None
-                result[rid] = {
-                    'lag_sales_yoy':  _safe('Lag_Sales_YoY'),
-                    'lag_ebitda_yoy': _safe('Lag_EBITDA_YoY'),
-                    'lag_pat_yoy':    _safe('Lag_PAT_YoY'),
-                    'swing_pre':      _safe('Swing_Pre'),
-                    'gap_te':         _safe('Gap_Te'),
-                }
+        return json.loads(json_path.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+
+_ASSIGN_FINS = _load_assignment_financials()
+def _load_prior_financials():
+    """
+    For each game event, find the PRIOR quarter's financials from historical_fundamentals
+    and compute YoY growth (same quarter prior year).
+    Falls back to ML CSV for companies not in the DB.
+    """
+    result = {}
+
+    # 1. Compute from historical_fundamentals DB table
+    try:
+        from .database import connect
+        with connect() as db:
+            rows = db.execute(
+                'SELECT symbol, quarter, revenue, operating_profit, pat, eps '
+                'FROM historical_fundamentals ORDER BY symbol, quarter'
+            ).fetchall()
+        # Build per-symbol timeline
+        from collections import defaultdict
+        timeline = defaultdict(list)
+        for r in rows:
+            timeline[r['symbol']].append(dict(r))
+
+        for ev in _EVENTS['events']:
+            sym = ev['symbol']
+            eq  = ev['quarter']           # e.g. "2026-06-30"
+            if sym not in timeline:
+                continue
+            quarters = timeline[sym]
+            # Find the quarter immediately BEFORE the event quarter
+            before = [q for q in quarters if q['quarter'] < eq]
+            if not before:
+                continue
+            prev_q = before[-1]           # most recent quarter before event
+            # Find same quarter one year earlier for YoY
+            prev_q_date = prev_q['quarter']  # e.g. "2026-03-31"
+            yoy_q_date  = str(int(prev_q_date[:4]) - 1) + prev_q_date[4:]  # one year back
+            yoy_q_list  = [q for q in quarters if q['quarter'] == yoy_q_date]
+
+            fins = {
+                'prev_revenue':          prev_q.get('revenue'),
+                'prev_pat':              prev_q.get('pat'),
+                'prev_eps':              prev_q.get('eps'),
+                'prev_opm':              round(prev_q['operating_profit'] / prev_q['revenue'] * 100, 1)
+                                         if prev_q.get('revenue') and prev_q.get('operating_profit') else None,
+                'prev_quarter':          prev_q_date,
+                'lag_sales_yoy':         None,
+                'lag_ebitda_yoy':        None,
+                'lag_pat_yoy':           None,
+                'swing_pre':             None,
+            }
+            if yoy_q_list:
+                yq = yoy_q_list[0]
+                def pct_chg(new, old):
+                    if new is None or old is None or old == 0:
+                        return None
+                    return round((new - old) / abs(old) * 100, 1)
+                fins['lag_sales_yoy']  = pct_chg(prev_q.get('revenue'),           yq.get('revenue'))
+                fins['lag_ebitda_yoy'] = pct_chg(prev_q.get('operating_profit'),  yq.get('operating_profit'))
+                fins['lag_pat_yoy']    = pct_chg(prev_q.get('pat'),               yq.get('pat'))
+            result[ev['id']] = fins
     except Exception:
         pass
+
+    # 2. Fill gaps from ML CSV for companies not in DB
+    csv_path = ROOT / 'backend' / 'data' / 'kaashvi_event_ml_ready.csv'
+    if csv_path.exists():
+        import csv as _csv
+        try:
+            with csv_path.open('r', encoding='utf-8-sig') as f:
+                for row in _csv.DictReader(f):
+                    rid = row.get('Record_ID', '').strip()
+                    if not rid or rid in result:
+                        continue
+                    def _safe(k):
+                        try:
+                            v = row.get(k, '')
+                            return round(float(v) * 100, 1) if v and v.strip() else None
+                        except Exception:
+                            return None
+                    sales = _safe('Lag_Sales_YoY')
+                    ebitda = _safe('Lag_EBITDA_YoY')
+                    pat = _safe('Lag_PAT_YoY')
+                    if any(x is not None for x in [sales, ebitda, pat]):
+                        result[rid] = {
+                            'lag_sales_yoy': sales,
+                            'lag_ebitda_yoy': ebitda,
+                            'lag_pat_yoy': pat,
+                            'swing_pre': None,
+                            'prev_revenue': None, 'prev_pat': None,
+                            'prev_eps': None, 'prev_opm': None, 'prev_quarter': None,
+                        }
+        except Exception:
+            pass
+
     return result
 
 _PRIOR_FINS = _load_prior_financials()
@@ -159,13 +240,25 @@ def events():
             'silent_days', 'reported_prior_growth', 'predictions',
             'classification_predictions', 'status'
         )}
-        # Inject prior quarter financials from ML CSV
-        fins = _PRIOR_FINS.get(ev['id'], {})
-        d['lag_sales_yoy']  = fins.get('lag_sales_yoy')
-        d['lag_ebitda_yoy'] = fins.get('lag_ebitda_yoy')
-        d['lag_pat_yoy']    = fins.get('lag_pat_yoy')
-        d['swing_pre']      = fins.get('swing_pre')
-        d['gap_te']         = fins.get('gap_te')
+        # Inject prior quarter financials — assignment dataset first (covers all companies), DB as enrichment
+        # Build the Record_ID key for the assignment dataset:
+        # event_id format: SYMBOL_YYYYMMDD  → assignment key: SYMBOL_YYYYMMDD
+        assign = _ASSIGN_FINS.get(ev['id'], {})
+        db_fins = _PRIOR_FINS.get(ev['id'], {})
+
+        # Prefer assignment dataset (more companies), fall back to DB
+        d['lag_sales']      = assign.get('lag_sales')      or db_fins.get('prev_revenue')
+        d['lag_ebitda']     = assign.get('lag_ebitda')     or db_fins.get('prev_opm')   # use opm as proxy if no ebitda
+        d['lag_pat']        = assign.get('lag_pat')        or db_fins.get('prev_pat')
+        d['lag_eps']        = assign.get('lag_eps')        or db_fins.get('prev_eps')
+        d['lag_opm']        = assign.get('lag_opm')        or db_fins.get('prev_opm')
+        d['lag_sales_yoy']  = assign.get('lag_sales_yoy')  or db_fins.get('lag_sales_yoy')
+        d['lag_ebitda_yoy'] = assign.get('lag_ebitda_yoy') or db_fins.get('lag_ebitda_yoy')
+        d['lag_pat_yoy']    = assign.get('lag_pat_yoy')    or db_fins.get('lag_pat_yoy')
+        d['lag_quarter']    = assign.get('lag_quarter')    or db_fins.get('prev_quarter')
+        d['fund_label']     = assign.get('lag_fund_label')  # prior quarter fundamental label
+        # Current quarter OPM (useful context even without YoY)
+        d['cur_opm']        = assign.get('opm')
         # Pre-compute Ridge prediction direction for frontend
         preds = ev.get('predictions', {})
         ridge = preds.get('Ridge', preds.get(list(preds.keys())[0], 0)) if preds else 0
